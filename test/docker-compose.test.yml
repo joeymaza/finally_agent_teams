@@ -1,0 +1,22 @@
+services:
+  app:
+    image: finally-app
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_MOCK=true
+      - OPENROUTER_API_KEY=mock
+    volumes:
+      - finally-test-data:/app/db
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+volumes:
+  finally-test-data:

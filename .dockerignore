@@ -1,0 +1,35 @@
+# Git / VCS
+.git
+.gitignore
+.github
+
+# Editor / IDE
+.vscode
+.idea
+
+# Node
+frontend/node_modules
+frontend/.next
+frontend/out
+frontend/coverage
+
+# Python
+**/__pycache__
+**/*.pyc
+backend/.venv
+backend/.pytest_cache
+backend/.ruff_cache
+backend/htmlcov
+backend/.coverage
+
+# Local SQLite database
+db/finally.db
+
+# Local env (passed via --env-file at runtime, not baked into image)
+.env
+
+# Tests / docs not needed in the image
+test
+planning
+README.md
+LICENSE
